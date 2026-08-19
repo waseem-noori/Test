@@ -1,0 +1,2189 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+>
+
+<title>Amir's Little World</title>
+
+<meta
+  name="description"
+  content="A small collection of beautiful moments, smiles, and memories."
+>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  background: #070706;
+}
+
+body {
+  color: #f5f0e7;
+  font-family: Georgia, "Times New Roman", serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(208,176,116,.075) 0%,
+      rgba(208,176,116,.025) 30%,
+      transparent 68%
+    ),
+
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(170,140,90,.035),
+      transparent 55%
+    ),
+
+    linear-gradient(
+      135deg,
+      #151310 0%,
+      #080807 48%,
+      #100f0d 100%
+    );
+}
+
+
+/* =========================================================
+   CENTER LIGHT
+========================================================= */
+
+.center-light {
+  position: fixed;
+
+  width: 560px;
+  height: 560px;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(224,193,136,.065),
+      rgba(224,193,136,.015) 42%,
+      transparent 72%
+    );
+
+  filter: blur(38px);
+
+  z-index: 1;
+
+  pointer-events: none;
+
+  animation: breathe 9s ease-in-out infinite;
+}
+
+@keyframes breathe {
+
+  0%,
+  100% {
+    transform:
+      translate(-50%, -50%)
+      scale(.92);
+
+    opacity: .55;
+  }
+
+  50% {
+    transform:
+      translate(-50%, -50%)
+      scale(1.08);
+
+    opacity: .9;
+  }
+}
+
+
+/* =========================================================
+   DESKTOP PARTICLE CANVAS
+========================================================= */
+
+#particleCanvas {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 5;
+
+  pointer-events: none;
+
+  opacity: 1;
+
+  transition:
+    opacity 1.6s cubic-bezier(.22,1,.36,1);
+}
+
+
+/* =========================================================
+   MOBILE INTRO
+========================================================= */
+
+.mobile-intro {
+  display: none;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.content {
+
+  position: fixed;
+
+  left: 50%;
+  top: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  width: min(90%, 760px);
+
+  text-align: center;
+
+  z-index: 10;
+
+  /*
+    IMPORTANT:
+    The content is visible by default.
+
+    JavaScript is NOT required to reveal
+    the actual website.
+  */
+
+  opacity: 1;
+
+  pointer-events: auto;
+}
+
+
+/* =========================================================
+   DESKTOP CONTENT INITIAL STATE
+========================================================= */
+
+@media (min-width: 601px) {
+
+  .content {
+    opacity: 0;
+    transform:
+      translate(-50%, -46%)
+      scale(.965);
+
+    pointer-events: none;
+
+    transition:
+      opacity 1.5s cubic-bezier(.22,1,.36,1),
+      transform 1.5s cubic-bezier(.22,1,.36,1);
+  }
+
+  .content.show {
+    opacity: 1;
+
+    transform:
+      translate(-50%, -50%)
+      scale(1);
+
+    pointer-events: auto;
+  }
+}
+
+
+/* =========================================================
+   EYEBROW
+========================================================= */
+
+.eyebrow {
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-size: 10px;
+
+  letter-spacing: 5px;
+
+  text-transform: uppercase;
+
+  color:
+    rgba(245,240,231,.52);
+
+  opacity: 1;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+
+  content: "";
+
+  width: 32px;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      to right,
+      transparent,
+      rgba(245,240,231,.38)
+    );
+}
+
+.eyebrow::after {
+  transform: rotate(180deg);
+}
+
+
+/* =========================================================
+   DESKTOP CONTENT ANIMATION
+========================================================= */
+
+@media (min-width: 601px) {
+
+  .content .eyebrow {
+
+    opacity: 0;
+
+    transform:
+      translateY(14px);
+
+    transition:
+      opacity 1s ease .25s,
+      transform 1s cubic-bezier(.22,1,.36,1) .25s;
+  }
+
+  .content.show .eyebrow {
+
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+h1 {
+
+  margin-top: 27px;
+
+  font-size:
+    clamp(
+      43px,
+      8vw,
+      82px
+    );
+
+  font-weight: 400;
+
+  line-height: .94;
+
+  letter-spacing: -3px;
+
+  opacity: 1;
+}
+
+h1 span {
+
+  display: block;
+
+  margin-top: 13px;
+
+  font-size: .68em;
+
+  font-style: italic;
+
+  color:
+    rgba(245,240,231,.78);
+
+  letter-spacing: -1px;
+}
+
+
+/* =========================================================
+   DESKTOP TITLE ANIMATION
+========================================================= */
+
+@media (min-width: 601px) {
+
+  .content h1 {
+
+    opacity: 0;
+
+    transform:
+      translateY(32px)
+      scale(.985);
+
+    transition:
+      opacity 1.3s cubic-bezier(.22,1,.36,1) .45s,
+      transform 1.3s cubic-bezier(.22,1,.36,1) .45s;
+  }
+
+  .content.show h1 {
+
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.description {
+
+  max-width: 470px;
+
+  margin:
+    33px auto 0;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-size: 14px;
+
+  line-height: 1.9;
+
+  font-weight: 300;
+
+  color:
+    rgba(245,240,231,.55);
+
+  opacity: 1;
+}
+
+
+/* =========================================================
+   DESKTOP DESCRIPTION ANIMATION
+========================================================= */
+
+@media (min-width: 601px) {
+
+  .content .description {
+
+    opacity: 0;
+
+    transform:
+      translateY(19px);
+
+    transition:
+      opacity 1s ease .75s,
+      transform 1s cubic-bezier(.22,1,.36,1) .75s;
+  }
+
+  .content.show .description {
+
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.button-wrapper {
+
+  margin-top: 40px;
+
+  opacity: 1;
+}
+
+.discover {
+
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 18px;
+
+  min-width: 230px;
+
+  padding:
+    18px 30px;
+
+  color: #151310;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f8f3e9,
+      #e9e0d0
+    );
+
+  border-radius: 100px;
+
+  text-decoration: none;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  letter-spacing: 2.5px;
+
+  text-transform: uppercase;
+
+  overflow: hidden;
+
+  -webkit-tap-highlight-color:
+    transparent;
+
+  transition:
+    transform .4s ease,
+    box-shadow .4s ease;
+}
+
+.discover::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -130%;
+
+  width: 75%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      100deg,
+      transparent,
+      rgba(255,255,255,.95),
+      transparent
+    );
+
+  transform:
+    skewX(-20deg);
+
+  transition:
+    left .8s ease;
+}
+
+.discover:hover::before {
+  left: 150%;
+}
+
+.discover:hover {
+
+  transform:
+    translateY(-4px);
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.45),
+    0 0 35px rgba(224,193,136,.08);
+}
+
+.arrow {
+
+  font-size: 17px;
+
+  transition:
+    transform .4s ease;
+}
+
+.discover:hover .arrow {
+  transform:
+    translateX(6px);
+}
+
+
+/* =========================================================
+   DESKTOP BUTTON ANIMATION
+========================================================= */
+
+@media (min-width: 601px) {
+
+  .content .button-wrapper {
+
+    opacity: 0;
+
+    transform:
+      translateY(21px)
+      scale(.97);
+
+    transition:
+      opacity 1s ease 1s,
+      transform 1s cubic-bezier(.22,1,.36,1) 1s;
+  }
+
+  .content.show .button-wrapper {
+
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+
+  position: fixed;
+
+  left: 0;
+  bottom: 25px;
+
+  width: 100%;
+
+  z-index: 10;
+
+  text-align: center;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-size: 8px;
+
+  letter-spacing: 3px;
+
+  text-transform: uppercase;
+
+  color:
+    rgba(245,240,231,.2);
+
+  opacity: 1;
+}
+
+
+/* =========================================================
+   DESKTOP FOOTER
+========================================================= */
+
+@media (min-width: 601px) {
+
+  .footer {
+
+    opacity: 0;
+
+    transition:
+      opacity 1.5s ease 1.3s;
+  }
+
+  .footer.show {
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  /*
+    Completely disable the desktop
+    particle system on phones.
+  */
+
+  #particleCanvas {
+    display: none !important;
+  }
+
+
+  /*
+    Mobile intro is visible.
+  */
+
+  .mobile-intro {
+    display: flex;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 6;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    pointer-events: none;
+
+    animation:
+      mobileIntroFade 3.8s
+      cubic-bezier(.22,1,.36,1)
+      forwards;
+  }
+
+
+  .mobile-intro-text {
+
+    font-family:
+      Arial,
+      Helvetica,
+      sans-serif;
+
+    font-size:
+      clamp(
+        25px,
+        8vw,
+        35px
+      );
+
+    line-height: 1.18;
+
+    font-weight: 500;
+
+    letter-spacing:
+      3px;
+
+    color:
+      rgba(246,229,195,.9);
+
+    text-transform:
+      uppercase;
+
+    text-shadow:
+      0 0 25px
+      rgba(235,205,155,.22);
+
+    padding:
+      0 30px;
+
+    animation:
+      mobileText 3.8s
+      cubic-bezier(.22,1,.36,1)
+      forwards;
+  }
+
+
+  @keyframes mobileIntroFade {
+
+    0% {
+      opacity: 1;
+    }
+
+    62% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+
+  @keyframes mobileText {
+
+    0% {
+
+      opacity: 0;
+
+      transform:
+        scale(.9)
+        translateY(18px);
+
+      letter-spacing:
+        8px;
+    }
+
+    22% {
+
+      opacity: 1;
+
+      transform:
+        scale(1)
+        translateY(0);
+
+      letter-spacing:
+        3px;
+    }
+
+    68% {
+
+      opacity: 1;
+
+      transform:
+        scale(1.01)
+        translateY(0);
+    }
+
+    100% {
+
+      opacity: 0;
+
+      transform:
+        scale(1.04)
+        translateY(-10px);
+
+      letter-spacing:
+        4px;
+    }
+  }
+
+
+  /*
+    Main mobile page is ALWAYS visible.
+  */
+
+  .content {
+
+    width: 89%;
+
+    max-width: 390px;
+
+    opacity: 1 !important;
+
+    pointer-events: auto !important;
+
+    transform:
+      translate(-50%, -50%)
+      scale(1) !important;
+
+    /*
+      Slight delay only for visual
+      presentation.
+    */
+
+    animation:
+      mobileContentIn
+      1.4s
+      cubic-bezier(.22,1,.36,1)
+      2.7s
+      both;
+  }
+
+
+  @keyframes mobileContentIn {
+
+    0% {
+
+      opacity: 0;
+
+      transform:
+        translate(-50%, -47%)
+        scale(.97);
+    }
+
+    100% {
+
+      opacity: 1;
+
+      transform:
+        translate(-50%, -50%)
+        scale(1);
+    }
+  }
+
+
+  .eyebrow {
+
+    gap: 9px;
+
+    font-size: 7px;
+
+    letter-spacing:
+      2.7px;
+
+    white-space:
+      nowrap;
+  }
+
+
+  .eyebrow::before,
+  .eyebrow::after {
+
+    width: 20px;
+  }
+
+
+  h1 {
+
+    margin-top: 23px;
+
+    font-size:
+      clamp(
+        39px,
+        12.5vw,
+        58px
+      );
+
+    line-height: .96;
+
+    letter-spacing:
+      -2px;
+  }
+
+
+  h1 span {
+
+    margin-top: 10px;
+
+    font-size: .7em;
+
+    letter-spacing:
+      -1px;
+  }
+
+
+  .description {
+
+    max-width: 330px;
+
+    margin-top: 26px;
+
+    padding:
+      0 8px;
+
+    font-size: 12.5px;
+
+    line-height: 1.75;
+  }
+
+
+  .button-wrapper {
+
+    margin-top: 31px;
+  }
+
+
+  .discover {
+
+    min-width: 205px;
+
+    padding:
+      16px 22px;
+
+    font-size: 9px;
+
+    letter-spacing:
+      2px;
+  }
+
+
+  .footer {
+
+    bottom: 18px;
+
+    font-size: 6.5px;
+
+    letter-spacing: 2px;
+
+    padding:
+      0 20px;
+
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
+
+@media (max-width: 360px) {
+
+  .content {
+    width: 91%;
+  }
+
+  h1 {
+    font-size: 37px;
+  }
+
+  .description {
+    font-size: 12px;
+  }
+
+  .discover {
+
+    min-width: 195px;
+
+    padding:
+      15px 19px;
+  }
+
+  .footer {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+
+    animation-duration:
+      .01ms !important;
+
+    animation-iteration-count:
+      1 !important;
+
+    transition-duration:
+      .01ms !important;
+  }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =======================================================
+     BACKGROUND
+======================================================= -->
+
+<div class="background"></div>
+
+<div class="center-light"></div>
+
+
+<!-- =======================================================
+     MOBILE INTRO
+======================================================= -->
+
+<div class="mobile-intro">
+
+  <div class="mobile-intro-text">
+
+    SOMETHING<br>
+    LITTLE IS<br>
+    HAPPENING
+
+  </div>
+
+</div>
+
+
+<!-- =======================================================
+     DESKTOP PARTICLE CANVAS
+======================================================= -->
+
+<canvas
+  id="particleCanvas"
+></canvas>
+
+
+<!-- =======================================================
+     MAIN CONTENT
+======================================================= -->
+
+<main
+  class="content"
+  id="content"
+>
+
+  <div class="eyebrow">
+
+    SOMETHING LITTLE IS HAPPENING
+
+  </div>
+
+
+  <h1>
+
+    Amir is officially
+
+    <span>
+      on Instagram.
+    </span>
+
+  </h1>
+
+
+  <p class="description">
+
+    Little moments. Big personality.
+    And a whole lot of growing up to do. 🤍
+
+  </p>
+
+
+  <div class="button-wrapper">
+
+    <a
+      class="discover"
+      href="https://www.instagram.com/amirstudio.ca/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+
+      <span>
+        Follow My Adventures
+      </span>
+
+      <span class="arrow">
+        →
+      </span>
+
+    </a>
+
+  </div>
+
+</main>
+
+
+<!-- =======================================================
+     FOOTER
+======================================================= -->
+
+<div
+  class="footer"
+  id="footer"
+>
+
+  THE STORY IS JUST GETTING STARTED
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   DESKTOP PARTICLE ENGINE ONLY
+========================================================= */
+
+(function () {
+
+  "use strict";
+
+
+  /*
+    IMPORTANT:
+
+    Phones do NOT run this code.
+
+    The mobile page is completely independent.
+  */
+
+  if (
+    window.innerWidth <= 600
+  ) {
+
+    return;
+  }
+
+
+  const canvas =
+    document.getElementById(
+      "particleCanvas"
+    );
+
+  const ctx =
+    canvas.getContext("2d");
+
+
+  const content =
+    document.getElementById(
+      "content"
+    );
+
+  const footer =
+    document.getElementById(
+      "footer"
+    );
+
+
+  let width =
+    window.innerWidth;
+
+  let height =
+    window.innerHeight;
+
+
+  let particles = [];
+
+
+  let phase =
+    "intro";
+
+
+  let phaseStart =
+    performance.now();
+
+
+  const particleCount =
+    1800;
+
+
+  /* =======================================================
+     RESIZE
+  ======================================================= */
+
+  function resize() {
+
+    width =
+      window.innerWidth;
+
+    height =
+      window.innerHeight;
+
+
+    const dpr =
+      Math.min(
+        window.devicePixelRatio || 1,
+        2
+      );
+
+
+    canvas.width =
+      width * dpr;
+
+    canvas.height =
+      height * dpr;
+
+
+    canvas.style.width =
+      width + "px";
+
+    canvas.style.height =
+      height + "px";
+
+
+    ctx.setTransform(
+      dpr,
+      0,
+      0,
+      dpr,
+      0,
+      0
+    );
+  }
+
+
+  resize();
+
+
+  /* =======================================================
+     RANDOM
+  ======================================================= */
+
+  function random(
+    min,
+    max
+  ) {
+
+    return Math.random() *
+      (max - min) +
+      min;
+  }
+
+
+  /* =======================================================
+     EASING
+  ======================================================= */
+
+  function easeInOutCubic(t) {
+
+    return t < .5
+
+      ? 4 * t * t * t
+
+      : 1 -
+        Math.pow(
+          -2 * t + 2,
+          3
+        ) / 2;
+  }
+
+
+  function easeOutExpo(t) {
+
+    return t === 1
+
+      ? 1
+
+      : 1 -
+        Math.pow(
+          2,
+          -10 * t
+        );
+  }
+
+
+  /* =======================================================
+     PARTICLE
+  ======================================================= */
+
+  class Particle {
+
+    constructor() {
+
+      this.x =
+        random(
+          -50,
+          width + 50
+        );
+
+      this.y =
+        random(
+          -50,
+          height + 50
+        );
+
+
+      this.startX =
+        this.x;
+
+      this.startY =
+        this.y;
+
+
+      this.targetX =
+        width / 2;
+
+      this.targetY =
+        height / 2;
+
+
+      this.rotationDirection =
+        Math.random() > .5
+          ? 1
+          : -1;
+
+
+      this.rotationSpeed =
+        random(
+          .0007,
+          .0015
+        );
+
+
+      this.rotationRadius =
+        random(
+          .15,
+          .9
+        );
+
+
+      this.size =
+        random(
+          .55,
+          1.5
+        );
+
+
+      this.alpha =
+        random(
+          .35,
+          .9
+        );
+
+
+      this.phaseOffset =
+        random(
+          0,
+          Math.PI * 2
+        );
+
+
+      this.delay =
+        random(
+          0,
+          260
+        );
+    }
+
+
+    update(time) {
+
+      const elapsed =
+        performance.now() -
+        phaseStart;
+
+
+      /* ===================================================
+         INTRO
+      =================================================== */
+
+      if (
+        phase ===
+        "intro"
+      ) {
+
+        const cx =
+          width / 2;
+
+        const cy =
+          height / 2;
+
+
+        const dx =
+          this.startX -
+          cx;
+
+        const dy =
+          this.startY -
+          cy;
+
+
+        const distance =
+          Math.sqrt(
+            dx * dx +
+            dy * dy
+          );
+
+
+        const angle =
+          Math.atan2(
+            dy,
+            dx
+          );
+
+
+        const rotation =
+          Math.sin(
+            time *
+            this.rotationSpeed +
+            this.phaseOffset
+          ) *
+          this.rotationRadius;
+
+
+        const newAngle =
+          angle +
+          rotation *
+          this.rotationDirection;
+
+
+        const radius =
+          distance *
+          (
+            .98 +
+            Math.sin(
+              time * .0008 +
+              this.phaseOffset
+            ) *
+            .015
+          );
+
+
+        this.x =
+          cx +
+          Math.cos(newAngle) *
+          radius;
+
+
+        this.y =
+          cy +
+          Math.sin(newAngle) *
+          radius;
+
+
+        return;
+      }
+
+
+      /* ===================================================
+         FORMING
+      =================================================== */
+
+      if (
+        phase ===
+        "forming"
+      ) {
+
+        const localTime =
+          Math.max(
+            0,
+            elapsed -
+            this.delay
+          );
+
+
+        const duration =
+          2600;
+
+
+        const progress =
+          Math.min(
+            localTime /
+            duration,
+            1
+          );
+
+
+        const eased =
+          easeInOutCubic(
+            progress
+          );
+
+
+        const dx =
+          this.targetX -
+          this.startX;
+
+        const dy =
+          this.targetY -
+          this.startY;
+
+
+        const curve =
+          Math.sin(
+            progress *
+            Math.PI
+          ) *
+          45;
+
+
+        const angle =
+          Math.atan2(
+            dy,
+            dx
+          );
+
+
+        this.x =
+          this.startX +
+          dx * eased -
+          Math.sin(angle) *
+          curve;
+
+
+        this.y =
+          this.startY +
+          dy * eased +
+          Math.cos(angle) *
+          curve;
+
+
+        return;
+      }
+
+
+      /* ===================================================
+         HOLD
+      =================================================== */
+
+      if (
+        phase ===
+        "hold"
+      ) {
+
+        const movement =
+          Math.sin(
+            time * .002 +
+            this.phaseOffset
+          );
+
+
+        this.x =
+          this.targetX +
+          movement * .35;
+
+
+        this.y =
+          this.targetY +
+          Math.cos(
+            time * .0018 +
+            this.phaseOffset
+          ) *
+          .35;
+
+
+        return;
+      }
+
+
+      /* ===================================================
+         EXPLODE
+      =================================================== */
+
+      if (
+        phase ===
+        "explode"
+      ) {
+
+        const progress =
+          Math.min(
+            elapsed / 1900,
+            1
+          );
+
+
+        const eased =
+          easeOutExpo(
+            progress
+          );
+
+
+        this.x =
+          this.targetX +
+          (
+            this.explodeX -
+            this.targetX
+          ) *
+          eased;
+
+
+        this.y =
+          this.targetY +
+          (
+            this.explodeY -
+            this.targetY
+          ) *
+          eased;
+
+
+        const wave =
+          Math.sin(
+            progress *
+            Math.PI *
+            3
+          ) *
+          (1 - progress) *
+          18;
+
+
+        this.x +=
+          wave *
+          this.rotationDirection;
+
+
+        this.y +=
+          Math.cos(
+            progress *
+            Math.PI *
+            3
+          ) *
+          (1 - progress) *
+          18;
+      }
+    }
+
+
+    draw(time) {
+
+      let alpha =
+        this.alpha;
+
+
+      let size =
+        this.size;
+
+
+      const shimmer =
+        Math.sin(
+          time * .004 +
+          this.phaseOffset
+        );
+
+
+      alpha +=
+        shimmer * .12;
+
+
+      size *=
+        1 +
+        shimmer * .08;
+
+
+      if (
+        phase ===
+        "explode"
+      ) {
+
+        const progress =
+          Math.min(
+            (
+              performance.now() -
+              phaseStart
+            ) / 1900,
+            1
+          );
+
+
+        alpha *=
+          1 - progress;
+      }
+
+
+      ctx.shadowBlur =
+        phase === "forming" ||
+        phase === "hold"
+          ? 7
+          : 3;
+
+
+      ctx.shadowColor =
+        "rgba(235,205,155,.5)";
+
+
+      ctx.beginPath();
+
+
+      ctx.arc(
+        this.x,
+        this.y,
+        Math.max(
+          .35,
+          size
+        ),
+        0,
+        Math.PI * 2
+      );
+
+
+      ctx.fillStyle =
+        `rgba(
+          246,
+          229,
+          195,
+          ${Math.max(
+            0,
+            alpha
+          )}
+        )`;
+
+
+      ctx.fill();
+
+
+      ctx.shadowBlur = 0;
+    }
+  }
+
+
+  /* =======================================================
+     CREATE PARTICLES
+  ======================================================= */
+
+  function createParticles() {
+
+    particles = [];
+
+
+    for (
+      let i = 0;
+      i < particleCount;
+      i++
+    ) {
+
+      particles.push(
+        new Particle()
+      );
+    }
+  }
+
+
+  /* =======================================================
+     TEXT TARGET
+  ======================================================= */
+
+  function createTextTarget() {
+
+    const temp =
+      document.createElement(
+        "canvas"
+      );
+
+
+    const tctx =
+      temp.getContext(
+        "2d"
+      );
+
+
+    temp.width =
+      width;
+
+    temp.height =
+      height;
+
+
+    const fontSize =
+      Math.min(
+        width * .075,
+        58
+      );
+
+
+    tctx.font =
+      `500 ${fontSize}px Arial`;
+
+
+    tctx.textAlign =
+      "center";
+
+
+    tctx.textBaseline =
+      "middle";
+
+
+    tctx.fillStyle =
+      "#ffffff";
+
+
+    tctx.fillText(
+      "SOMETHING LITTLE IS HAPPENING",
+      width / 2,
+      height / 2
+    );
+
+
+    const image =
+      tctx.getImageData(
+        0,
+        0,
+        width,
+        height
+      );
+
+
+    const points = [];
+
+
+    const spacing =
+      3;
+
+
+    for (
+      let y = 0;
+      y < height;
+      y += spacing
+    ) {
+
+      for (
+        let x = 0;
+        x < width;
+        x += spacing
+      ) {
+
+        const index =
+          (
+            Math.floor(y) *
+            width +
+            Math.floor(x)
+          ) * 4;
+
+
+        if (
+          image.data[
+            index + 3
+          ] > 120
+        ) {
+
+          points.push({
+
+            x:
+              x +
+              random(
+                -1,
+                1
+              ),
+
+            y:
+              y +
+              random(
+                -1,
+                1
+              )
+          });
+        }
+      }
+    }
+
+
+    if (
+      points.length === 0
+    ) {
+
+      return;
+    }
+
+
+    for (
+      let i =
+        points.length - 1;
+
+      i > 0;
+
+      i--
+    ) {
+
+      const j =
+        Math.floor(
+          Math.random() *
+          (i + 1)
+        );
+
+
+      [
+        points[i],
+        points[j]
+      ] =
+      [
+        points[j],
+        points[i]
+      ];
+    }
+
+
+    particles.forEach(
+      (
+        particle,
+        index
+      ) => {
+
+        const point =
+          points[
+            index %
+            points.length
+          ];
+
+
+        particle.targetX =
+          point.x;
+
+        particle.targetY =
+          point.y;
+
+
+        const dx =
+          point.x -
+          width / 2;
+
+
+        const dy =
+          point.y -
+          height / 2;
+
+
+        const angle =
+          Math.atan2(
+            dy,
+            dx
+          );
+
+
+        const distance =
+          Math.max(
+            width,
+            height
+          ) *
+          random(
+            .75,
+            1.25
+          );
+
+
+        particle.explodeX =
+          width / 2 +
+          Math.cos(angle) *
+          distance;
+
+
+        particle.explodeY =
+          height / 2 +
+          Math.sin(angle) *
+          distance;
+      }
+    );
+  }
+
+
+  /* =======================================================
+     START
+  ======================================================= */
+
+  try {
+
+    createParticles();
+
+    createTextTarget();
+
+  } catch (error) {
+
+    console.log(
+      "Desktop particle animation unavailable."
+    );
+
+    canvas.style.display =
+      "none";
+
+    content.classList.add(
+      "show"
+    );
+
+    footer.classList.add(
+      "show"
+    );
+
+    return;
+  }
+
+
+  /* =======================================================
+     RENDER
+  ======================================================= */
+
+  function render(time) {
+
+    ctx.clearRect(
+      0,
+      0,
+      width,
+      height
+    );
+
+
+    const gradient =
+      ctx.createRadialGradient(
+        width / 2,
+        height / 2,
+        0,
+        width / 2,
+        height / 2,
+        Math.min(
+          width,
+          height
+        ) * .48
+      );
+
+
+    gradient.addColorStop(
+      0,
+      "rgba(220,190,140,.03)"
+    );
+
+
+    gradient.addColorStop(
+      1,
+      "rgba(0,0,0,0)"
+    );
+
+
+    ctx.fillStyle =
+      gradient;
+
+
+    ctx.fillRect(
+      0,
+      0,
+      width,
+      height
+    );
+
+
+    for (
+      let i = 0;
+      i < particles.length;
+      i++
+    ) {
+
+      particles[i].update(
+        time
+      );
+
+      particles[i].draw(
+        time
+      );
+    }
+
+
+    requestAnimationFrame(
+      render
+    );
+  }
+
+
+  requestAnimationFrame(
+    render
+  );
+
+
+  /* =======================================================
+     TIMELINE
+  ======================================================= */
+
+  setTimeout(
+    () => {
+
+      phase =
+        "forming";
+
+      phaseStart =
+        performance.now();
+
+    },
+    1800
+  );
+
+
+  setTimeout(
+    () => {
+
+      phase =
+        "hold";
+
+      phaseStart =
+        performance.now();
+
+    },
+    4500
+  );
+
+
+  setTimeout(
+    () => {
+
+      phase =
+        "explode";
+
+      phaseStart =
+        performance.now();
+
+    },
+    5500
+  );
+
+
+  setTimeout(
+    () => {
+
+      canvas.style.opacity =
+        "0";
+
+
+      content.classList.add(
+        "show"
+      );
+
+
+      footer.classList.add(
+        "show"
+      );
+
+    },
+    7200
+  );
+
+
+  setTimeout(
+    () => {
+
+      canvas.style.display =
+        "none";
+
+      phase =
+        "finished";
+
+    },
+    9300
+  );
+
+
+  /* =======================================================
+     RESIZE
+  ======================================================= */
+
+  let resizeTimer;
+
+
+  window.addEventListener(
+    "resize",
+    () => {
+
+      clearTimeout(
+        resizeTimer
+      );
+
+
+      resizeTimer =
+        setTimeout(
+          () => {
+
+            resize();
+
+            createParticles();
+
+            createTextTarget();
+
+          },
+          250
+        );
+    }
+  );
+
+})();
+
+</script>
+
+</body>
+</html>
+```
